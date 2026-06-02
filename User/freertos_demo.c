@@ -2,7 +2,7 @@
  * @Author: anlan
  * @Date: 2026-05-06 21:59:33
  * @LastEditors: anlan
- * @LastEditTime: 2026-05-30 14:20:44
+ * @LastEditTime: 2026-06-02 14:06:59
  * @FilePath: \00 - FreeRTOS工程模板\User\freertos_demo.c
  * @Description:
  * @cutom_string_obkrol:
@@ -104,7 +104,6 @@ void Start_Task(void *pvParameters)
 /* OLED屏幕显示任务函数 */
 void Display_Task(void *pvParameters)
 {
-
     while(1)
     {
 
