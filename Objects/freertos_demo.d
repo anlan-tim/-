@@ -48,3 +48,4 @@
 .\objects\freertos_demo.o: .\FreeRTOS\include\mpu_wrappers.h
 .\objects\freertos_demo.o: .\FreeRTOS\include\task.h
 .\objects\freertos_demo.o: .\FreeRTOS\include\list.h
+.\objects\freertos_demo.o: .\FreeRTOS\include\queue.h

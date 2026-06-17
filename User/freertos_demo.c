@@ -2,7 +2,7 @@
  * @Author: anlan
  * @Date: 2026-05-06 21:59:33
  * @LastEditors: anlan
- * @LastEditTime: 2026-06-02 14:19:24
+ * @LastEditTime: 2026-06-18 00:09:52
  * @FilePath: \00 - FreeRTOS工程模板\User\freertos_demo.c
  * @Description:
  * @cutom_string_obkrol:
@@ -18,10 +18,11 @@
 
 #include "FreeRTOS.h"
 #include "task.h"
+#include "queue.h"
 
 
 /* 传感器数值全局变量 */
-volatile float g_temp = 0.0f;
+// volatile float g_temp = 0.0f;
 
 /* 开始任务句柄定义 */
 #define START_TASK_STACK 256
@@ -31,29 +32,40 @@ void Start_Task(void *pvParameters);
 
 /* OLED显示任务句柄定义 */
 #define DISPLAY_TASK_STACK 256
-#define DISPLAY_TASK_PRIORITY 2
+#define DISPLAY_TASK_PRIORITY 3
 TaskHandle_t Display_Task_Handle;
 void Display_Task(void *pvParameters);
 
 /* 传感器读取任务句柄定义 */
 #define SENSOR_TASK_STACK 256
-#define SENSOR_TASK_PRIORITY 3
+#define SENSOR_TASK_PRIORITY 2
 TaskHandle_t Sensor_Task_Handle;
 void Sensor_Task(void *pvParameters);
 
 /* LED闪烁任务句柄定义 */
-#define LEDFLASHING_TASK_STACK 256
-#define LEDFLASHING_TASK_PRIORITY 4
-TaskHandle_t LedFlashing_Task_Handle;
-void LedFlashing_Task(void *pvParameters);
+// #define LEDFLASHING_TASK_STACK 256
+// #define LEDFLASHING_TASK_PRIORITY 4
+// TaskHandle_t LedFlashing_Task_Handle;
+// void LedFlashing_Task(void *pvParameters);
 
-List_t test_list;       //定义测试列表
-ListItem_t ListItem1;   //定义测试列表项1
-ListItem_t ListItem2;   //定义测试列表项2
-ListItem_t ListItem3;   //定义测试列表项3
+QueueHandle_t uart_queue;// 队列句柄
+volatile extern UART_TypeDef Uart1;
+/* 独立的数据副本缓冲区，避免 ISR 和任务之间竞争共享 buffer */
+static uint8_t uart_data_copy[RX1_BUFFER_SIZE];
 
 void freertos_start(void)
 {
+    /* 动态创建队列 */
+    uart_queue = xQueueCreate(1, sizeof(char *));
+    if(uart_queue == NULL)
+    {
+        printf("uart_queue队列创建失败\r\n");
+        // printf("uart_queue_0000\r\n");
+    }else{
+        printf("uart_queue队列创建成功!!!!\r\n");
+        // printf("uart_queue_1111!!!!\r\n");
+    }
+
     /* 创建起始任务 */
     xTaskCreate(
                 (TaskFunction_t)Start_Task,
@@ -89,113 +101,72 @@ void Start_Task(void *pvParameters)
                 (TaskHandle_t *) &Sensor_Task_Handle
         );
     /* 创建LED闪烁任务 */
-    xTaskCreate((TaskFunction_t) LedFlashing_Task,
-                (char*) "LedFlashing_Task",
-                (configSTACK_DEPTH_TYPE) LEDFLASHING_TASK_STACK,
-                (void *) NULL,
-                (UBaseType_t) LEDFLASHING_TASK_PRIORITY,
-                (TaskHandle_t *) &LedFlashing_Task_Handle
-        );
+    // xTaskCreate((TaskFunction_t) LedFlashing_Task,
+    //             (char*) "LedFlashing_Task",
+    //             (configSTACK_DEPTH_TYPE) LEDFLASHING_TASK_STACK,
+    //             (void *) NULL,
+    //             (UBaseType_t) LEDFLASHING_TASK_PRIORITY,
+    //             (TaskHandle_t *) &LedFlashing_Task_Handle
+    //     );
     taskEXIT_CRITICAL();
     /* 任务创建完毕，删除自身 */
     vTaskDelete(NULL);
 }
 
-/* OLED屏幕显示任务函数 */
+/* 实现数据入队 */
 void Display_Task(void *pvParameters)
 {
+    BaseType_t err;
+    char *p = (char *)uart_data_copy;
     while(1)
     {
+        if(Uart1.RxComplete == 1)
+        {
+            //先把数据拷贝到独立 buffer，再发送副本的指针
+            memcpy(uart_data_copy, (const void *)Uart1.RxBuffer, RX1_BUFFER_SIZE);
+            
+            // 拷贝完成后立即清理接收缓冲区，准备接收下一帧
+            Uart1.RxDataCnt = 0;// 重置计数
+            Uart1.RxComplete = 0;// 清除完成标志
+            memset((void *)Uart1.RxBuffer, 0x00, RX1_BUFFER_SIZE);
 
-        LED_ON;
-        vTaskDelay(500);
-        LED_OFF;
-        vTaskDelay(500);
+            // 发送【副本】指针，不是原始 buffer 指针
 
-         /******** 第一行：温度 *******************************************************/
-//          OLED_ShowChinese_14(0, 0, "温度");
-//          OLED_ShowString(30, 0, ": ", OLED_8X16);
-//          OLED_ShowFloatNum(40, 0, g_temp, 2, 1, OLED_8X16);
-//          OLED_ShowChinese_14(82, 0, "℃");
-//          /******** 第二行：烟雾 *******************************************************/
-//          OLED_ShowChinese_14(0, 17, "烟雾");
-//          OLED_ShowString(30, 17, ": ", OLED_8X16);
-//          OLED_ShowString(40, 17, "000", OLED_8X16);
-//          OLED_ShowString(88, 14, "ppm", OLED_8X16);
-//          /******** 第三行：一氧化碳 ****************************************************/
-//          OLED_ShowString(0, 32, "C O", OLED_8X16);
-//          OLED_ShowString(30, 32, ": ", OLED_8X16);
-//          OLED_ShowString(40, 32, "000 ", OLED_8X16);
-//          OLED_ShowString(88, 30, "ppm", OLED_8X16);
-//          /******** 第四行：火焰状态 ****************************************************/
-//          OLED_ShowChinese_14(0, 50, "火焰");
-//          OLED_ShowString(30, 50, ": ", OLED_8X16);
-//          OLED_ShowChinese_14(40, 50, "正常");
-//  //        g_temp++;
-//          OLED_Update();
-//          vTaskDelay(3000);
-
+            err = xQueueSend(uart_queue, &p, portMAX_DELAY);
+            if(err == pdTRUE)
+            {
+                printf("uart_queue数据入队成功!!\r\n");
+                
+            }
+        }
+       vTaskDelay(100);
     }
 }
 
+/* 实现数据出队 */
 void Sensor_Task(void *pvParameters)
 {
-    vListInitialise(&test_list);        //初始化列表
-    vListInitialiseItem(&ListItem1);    //初始化列表项1
-    vListInitialiseItem(&ListItem2);    //初始化列表项2
-    vListInitialiseItem(&ListItem3);    //初始化列表项3
-
-    ListItem1.xItemValue = 40;
-    ListItem2.xItemValue = 60;
-    ListItem3.xItemValue = 50;
-
-    /* 打印列表和其他列表项的地址 */
-    printf("/******************* 开始打印 ********************/\r\n");
-    printf("项目\t\t\t地址\r\n");
-    printf("test_list\t\t0x%p\t\r\n", &test_list);
-    printf("test_list.pxIndex\t0x%p\t\r\n", test_list.pxIndex);
-    printf("test_list.xListEnd\t0x%p\t\r\n", (&test_list.xListEnd));
-    printf("ListItem1\t\t0x%p\t\r\n", &ListItem1);
-    printf("ListItem2\t\t0x%p\t\r\n", &ListItem2);
-    printf("ListItem3\t\t0x%p\t\r\n", &ListItem3);
-    printf("/******************* 结束 ********************/\r\n");
-    
-    /* 打印列表和其他列表项的地址 */
-    printf("\r\n/******************* 列表项1插入到列表 ********************/\r\n");
-    vListInsert((List_t *    )&test_list, //列表
-                (ListItem_t *)&ListItem1  //列表项
-    );
-    printf("项目\t\t\t\t地址\r\n");
-    printf("test_list.xListEnd.pxNext\t0x%p\t\r\n", (test_list.xListEnd.pxNext));
-    printf("ListItem1.pxNext\t\t0x%p\t\r\n", (ListItem1.pxNext));
-    printf("test_list.xListEnd.pxPrevious\t0x%p\t\r\n", (test_list.xListEnd.pxPrevious));
-    printf("ListItem1.pxPrevious\t\t0x%p\t\r\n", (ListItem1.pxPrevious));
-    printf("/******************* 结束 ********************/\r\n");
-
+    uint8_t * buff;
+    BaseType_t err;
     while(1)
     {
-
-        vTaskDelay(2000);
-
-        // g_temp = DS18B20_Get_Temp1();
-        // vTaskDelay(3000);
-
+        err = xQueueReceive(uart_queue, &buff, portMAX_DELAY);
+        if(err == pdFALSE)
+        {
+            printf("uart_queue读取失败!!\r\n");
+        }
+        printf("数据: %s\r\n", (char *)buff);
     }
 }
 
-void LedFlashing_Task(void *pvParameters)
-{
-    // TickType_t time = xTaskGetTickCount();
-    while(1)
-    {
-        vTaskDelay(5000);
+/* 实现大数据出队 */
+// void LedFlashing_Task(void *pvParameters)
+// {
 
-    //     LED(1);
-    //     vTaskDelay(100);
-    //     LED(0);
-    //     vTaskDelay(100);
+//     while(1)
+//     {
 
-    }
-}
+//     }
+// }
 
 

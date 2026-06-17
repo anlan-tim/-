@@ -156,15 +156,20 @@
           FreeRTOS与运行时间和任务状态收集有关的配置选项   
 **********************************************************************/
 //启用运行时间统计功能
-#define configGENERATE_RUN_TIME_STATS	     0             
+#define configGENERATE_RUN_TIME_STATS	     0    
+#if configGENERATE_RUN_TIME_STATS
+#define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS()        ConfigureTimeForRunTimeStats()
+extern uint32_t FreeRTOSRunTimeTicks;
+#define portGET_RUN_TIME_COUNTER_VALUE()                FreeRTOSRunTimeTicks
+#endif   
  //启用可视化跟踪调试
 #define configUSE_TRACE_FACILITY			 0    
+#define configUSE_STATS_FORMATTING_FUNCTIONS            0  /* 1: configUSE_TRACE_FACILITY为1时，会编译vTaskList()和vTaskGetRunTimeStats()函数, 默认: 0 */
 /* 与宏configUSE_TRACE_FACILITY同时为1时会编译下面3个函数
  * prvWriteNameToBuffer()
  * vTaskList(),
  * vTaskGetRunTimeStats()
 */
-
                                                                         
 /********************************************************************
                 FreeRTOS与协程有关的配置选项                                                
@@ -207,7 +212,7 @@
  * 4.一般强制限定最大可用优先级数目为32
  * 一般是硬件计算前导零指令，如果所使用的，MCU没有这些硬件指令的话此宏应该设置为0 !
 */
-#define configUSE_PORT_OPTIMISED_TASK SELECTION  1
+#define configUSE_PORT_OPTIMISED_TASK_SELECTION  1
 
 /*
  * configUSE_TICKLESS_IDLE  

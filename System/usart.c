@@ -1,6 +1,16 @@
+/*
+ * @Author: anlan
+ * @Date: 2026-06-03 17:52:55
+ * @LastEditors: anlan
+ * @LastEditTime: 2026-06-17 23:58:29
+ * @FilePath: \00 - FreeRTOS工程模板\System\usart.c
+ * @Description: 
+ * @cutom_string_obkrol: 
+ * Copyright ? 2024 anlan. All rights reserved.
+ */
 #include "usart.h"
 
-UART_TypeDef Uart1 = {{0}, 0 ,0};
+volatile UART_TypeDef Uart1 = {{0}, 0, 0, 0};
 
 /*
  *PA9(TX) --> RX
@@ -52,7 +62,7 @@ void Usart1_Init(void)
 }
 
 /**
-  * 函    数：串口发送一个字节
+  * 函    数：串口1发送一个字节
   * 参    数：Byte 要发送的一个字节
   * 返 回 值：无
   */
@@ -64,7 +74,7 @@ void Serial_SendByte(uint8_t Byte)
 }
 
 /**
-  * 函    数：串口发送一个字符串
+  * 函    数：串口1发送一个字符串
   * 参    数：String 要发送字符串的首地址
   * 返 回 值：无
   */
@@ -89,27 +99,53 @@ int fputc(int ch, FILE *f)
 }
 
 /**
-  * 函    数：串口1接收函数
+  * 函    数：串口1接收回调函数
   * 参    数：uint8_t Byte:接收的一个字节
   * 返 回 值：无
   */
 void usart1_receive_callback(uint8_t Byte)
 {
+  //将接收到的字节存入缓冲区
 	Uart1.RxBuffer[Uart1.RxDataCnt++] = Byte;   //接收数据转存
-	
-	if(Uart1.RxDataCnt > RX1_BUFFER_SIZE) 	//判断接收数据是否溢出
+
+  // 检查是否溢出，若溢出则清空缓冲区
+	if(Uart1.RxDataCnt >= RX1_BUFFER_SIZE) 	//判断接收数据是否溢出
 	{
 		memset(Uart1.RxBuffer,0x00,sizeof(Uart1.RxBuffer));	//清除缓存
 		Uart1.RxDataCnt = 0;	//下标置0，重新开始接收
+    Uart1.RxComplete = 0;
 	}				
 
-	if((Uart1.RxBuffer[Uart1.RxDataCnt - 2] == '\r' && Uart1.RxBuffer[Uart1.RxDataCnt - 1] == '\n')) //判断结束位
+  //检测到"\r\n"结尾时，打印接收的数据并清空缓冲区
+	if((Uart1.RxDataCnt >= 2 && Uart1.RxBuffer[Uart1.RxDataCnt - 2] == '\r' && Uart1.RxBuffer[Uart1.RxDataCnt - 1] == '\n')) //判断结束位
 	{
-		Serial_SendString((char *)Uart1.RxBuffer);			//打印接收到的数据
-		memset(Uart1.RxBuffer,0x00,sizeof(Uart1.RxBuffer)); //清空数组
-		Uart1.RxDataCnt = 0;								
+		// Serial_SendString((char *)Uart1.RxBuffer);			//打印接收到的数据
+		// memset(Uart1.RxBuffer,0x00,sizeof(Uart1.RxBuffer)); //清空数组
+		// Uart1.RxDataCnt = 0;
+    Uart1.RxBuffer[Uart1.RxDataCnt - 2] = '\0';  // 把 \r 替换成字符串结束符
+    Uart1.RxComplete = 1;  // 标记一帧数据接收完成
 	}	
 }
+
+/**
+  * @简要：USART1中断函数
+  * @参数：无
+  * @注意：此函数为中断函数，无需调用，中断触发后自动执行
+  *        函数名为预留的指定名称，可以从启动文件复制
+  *        请确保函数名正确，不能有任何差异，否则中断函数将不能进入
+  *@返回值 无 
+  */
+void USART1_IRQHandler(void)
+{
+	uint8_t data = 0;
+	if (USART_GetITStatus(USART1, USART_IT_RXNE) == SET)		
+	{
+		data = USART_ReceiveData(USART1);
+		usart1_receive_callback(data);			
+		USART_ClearITPendingBit(USART1, USART_IT_RXNE);																	
+	}
+}
+
 
 
 /**
