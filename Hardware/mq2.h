@@ -7,7 +7,7 @@
 #include "math.h"
 #include "Delay.h"
 
-extern float smoke_value;
+// extern float smoke_value;
 
 #define MQ2_READ_TIMES	10  //MQ-2传感器ADC循环读取次数
 // MQ2 GPIO宏定义

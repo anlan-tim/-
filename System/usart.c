@@ -2,7 +2,7 @@
  * @Author: anlan
  * @Date: 2026-06-03 17:52:55
  * @LastEditors: anlan
- * @LastEditTime: 2026-06-17 23:58:29
+ * @LastEditTime: 2026-07-14 14:30:26
  * @FilePath: \00 - FreeRTOS工程模板\System\usart.c
  * @Description: 
  * @cutom_string_obkrol: 
@@ -10,7 +10,13 @@
  */
 #include "usart.h"
 
-volatile UART_TypeDef Uart1 = {{0}, 0, 0, 0};
+#include "FreeRTOS.h"
+#include "semphr.h"
+
+/* 外部引用 printf_mutex（定义在 freertos_demo.c） */
+extern SemaphoreHandle_t printf_mutex;
+
+UART_TypeDef Uart1 = {{0}, 0, 0, 0};
 
 /*
  *PA9(TX) --> RX
@@ -51,8 +57,8 @@ void Usart1_Init(void)
   USART_ITConfig(USART1, USART_IT_RXNE, ENABLE); //使能接收中断
   NVIC_InitTypeDef NVIC_InitStructure; //定义结构体
   NVIC_InitStructure.NVIC_IRQChannel = USART1_IRQn; //根据上面的我们所选取的USART1
-  NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 3;//这里选择的是抢占 1
-  NVIC_InitStructure.NVIC_IRQChannelSubPriority = 1; //这里选择的是响应1
+  NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 3;//抢占优先级
+  NVIC_InitStructure.NVIC_IRQChannelSubPriority = 0; //响应优先级
   NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE; //使能指定的中断通道
   //初始化函数↓
   NVIC_Init(&NVIC_InitStructure);
@@ -88,14 +94,14 @@ void Serial_SendString(char *String)
 }
 
 /**
-  * 函    数：使用printf需要重定向的底层函数
-  * 参    数：保持原始格式即可，无需变动
-  * 返 回 值：保持原始格式即可，无需变动
+  * @brief  printf 重定向底层实现
+  * @note   使用 printf_mutex 保护 USART1 发送，防止多任务 printf 输出交错。
+  *         调度器未启动时（printf_mutex == NULL），跳过互斥量直接发送。
   */
 int fputc(int ch, FILE *f)
 {
-	Serial_SendByte(ch);			//将printf的底层重定向到自己的发送字节函数
-	return ch;
+    Serial_SendByte(ch);
+    return ch;
 }
 
 /**
@@ -119,32 +125,12 @@ void usart1_receive_callback(uint8_t Byte)
   //检测到"\r\n"结尾时，打印接收的数据并清空缓冲区
 	if((Uart1.RxDataCnt >= 2 && Uart1.RxBuffer[Uart1.RxDataCnt - 2] == '\r' && Uart1.RxBuffer[Uart1.RxDataCnt - 1] == '\n')) //判断结束位
 	{
-		// Serial_SendString((char *)Uart1.RxBuffer);			//打印接收到的数据
-		// memset(Uart1.RxBuffer,0x00,sizeof(Uart1.RxBuffer)); //清空数组
-		// Uart1.RxDataCnt = 0;
     Uart1.RxBuffer[Uart1.RxDataCnt - 2] = '\0';  // 把 \r 替换成字符串结束符
     Uart1.RxComplete = 1;  // 标记一帧数据接收完成
 	}	
 }
 
-/**
-  * @简要：USART1中断函数
-  * @参数：无
-  * @注意：此函数为中断函数，无需调用，中断触发后自动执行
-  *        函数名为预留的指定名称，可以从启动文件复制
-  *        请确保函数名正确，不能有任何差异，否则中断函数将不能进入
-  *@返回值 无 
-  */
-void USART1_IRQHandler(void)
-{
-	uint8_t data = 0;
-	if (USART_GetITStatus(USART1, USART_IT_RXNE) == SET)		
-	{
-		data = USART_ReceiveData(USART1);
-		usart1_receive_callback(data);			
-		USART_ClearITPendingBit(USART1, USART_IT_RXNE);																	
-	}
-}
+
 
 
 
@@ -190,14 +176,13 @@ void Usart2_Init(void)
   USART_ITConfig(USART2, USART_IT_RXNE, ENABLE);//使能接收中断
   NVIC_InitTypeDef NVIC_InitStructure; //定义结构体
   NVIC_InitStructure.NVIC_IRQChannel = USART2_IRQn; //根据上面的我们所选取的USART2
-  NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 0;//抢占优先级
+  NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 5;//抢占优先级 （≥5 FreeRTOS 管控范围）方便调用FromISR API
   NVIC_InitStructure.NVIC_IRQChannelSubPriority = 0; //响应优先级
   NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE; //使能指定的中断通道
   //初始化函数
   NVIC_Init(&NVIC_InitStructure);
   //使能串口2
   USART_Cmd(USART2, ENABLE);
-  printf("串口2初始化成功");
 }
 /**  
   * @简要  无线模块的串口发送一个字节

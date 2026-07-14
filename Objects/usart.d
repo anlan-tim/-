@@ -31,3 +31,15 @@
 .\objects\usart.o: .\Library\misc.h
 .\objects\usart.o: E:\MDK5\mdk5.37\ARM\ARMCC\Bin\..\include\string.h
 .\objects\usart.o: E:\MDK5\mdk5.37\ARM\ARMCC\Bin\..\include\stdio.h
+.\objects\usart.o: .\FreeRTOS\include\FreeRTOS.h
+.\objects\usart.o: E:\MDK5\mdk5.37\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\usart.o: .\User\FreeRTOSConfig.h
+.\objects\usart.o: .\FreeRTOS\include\projdefs.h
+.\objects\usart.o: .\FreeRTOS\include\portable.h
+.\objects\usart.o: .\FreeRTOS\include\deprecated_definitions.h
+.\objects\usart.o: .\FreeRTOS\portable\ARM_CM3\portmacro.h
+.\objects\usart.o: .\FreeRTOS\include\mpu_wrappers.h
+.\objects\usart.o: .\FreeRTOS\include\semphr.h
+.\objects\usart.o: .\FreeRTOS\include\queue.h
+.\objects\usart.o: .\FreeRTOS\include\task.h
+.\objects\usart.o: .\FreeRTOS\include\list.h

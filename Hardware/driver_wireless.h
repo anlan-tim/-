@@ -1,3 +1,13 @@
+/*
+ * @Author: anlan
+ * @Date: 2026-06-03 17:52:54
+ * @LastEditors: anlan
+ * @LastEditTime: 2026-07-09 19:24:12
+ * @FilePath: \00 - FreeRTOS工程模板\Hardware\driver_wireless.h
+ * @Description: 
+ * @cutom_string_obkrol: 
+ * Copyright © 2024 anlan. All rights reserved.
+ */
 #ifndef __driver_wireless__
 #define __driver_wireless__
 
@@ -65,7 +75,8 @@ void wireless_command_control(void);
 void wireless_processing_command(void);
 void wireless_receive_data_handler(void);
 void wireless_receive_callback(uint8_t byte);
-
+/* 队列模式：提取 OneNET 属性设置指令的 JSON 数据指针 */
+char* wireless_get_command_json(void);
 
 
 #endif

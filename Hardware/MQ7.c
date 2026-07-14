@@ -1,6 +1,6 @@
 #include "MQ7.h"
 
-float co_value = 0;
+// float co_value = 0;
 
 void MQ7_Init(void)
 {
@@ -53,8 +53,9 @@ float MQ7_GetData_PPM(void)
 	float Vol = (tempData*5/4096);// 将ADC值转换为电压
 	float RS = (5-Vol)/(Vol*0.5);// 计算传感器电阻Rs
 	float R0=6.64;// 设置传感器在清洁空气中的基准电阻R0
-	float ppm = pow(11.5428*R0/RS, 0.6549f);// 计算一氧化碳浓度（PPM）
+	// float ppm = pow(11.5428*R0/RS, 0.6549f);// 计算一氧化碳浓度（PPM）
+	float ppm = pow(98.5*R0/RS, -1.52f);// 计算一氧化碳浓度（PPM）
 	
-	co_value = roundf(ppm * 100) / 100;
-	return co_value;
+	// co_value = roundf(ppm * 100) / 100;
+	return roundf(ppm * 100) / 100;
 }

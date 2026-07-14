@@ -29,6 +29,4 @@
 .\objects\timer.o: .\Library\stm32f10x_usart.h
 .\objects\timer.o: .\Library\stm32f10x_wwdg.h
 .\objects\timer.o: .\Library\misc.h
-.\objects\timer.o: .\Hardware\beep.h
-.\objects\timer.o: .\Hardware\led.h
 .\objects\timer.o: System\Delay.h

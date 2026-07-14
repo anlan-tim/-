@@ -1,8 +1,6 @@
 /*STM32芯片驱动头文件*/
 #include "stm32f10x.h"  
 
-//volatile extern
-    float Temp_TH, MQ2_TH, MQ7_TH;
 
 /*自己的驱动头文件*/
 #include "driver_wireless.h"
@@ -21,7 +19,7 @@
 
 /**   
   * @简要  	wifi信息和onenet云平台产品信息
-  *  
+  * @注意   这里全部需要改成自己的 
   */
 #define ONENET_MQTT_SET_ENABLE	1				//使能属性设置功能  	1-开启	0-关闭 	如不需使用属性设置功能，可以不使用cJson减少内存开销，以及加快运行速度
 #define WIFI_SSID "yuyu"					//WIFI用户名
@@ -55,9 +53,9 @@ OneNET_MQTT_Data flame = {"flame", TYPE_BOOL, {.bool_value = W_FALSE}};
 OneNET_MQTT_Data smoke = {"smoke", TYPE_FLOAT, {.float_value = 0.0f}};
 OneNET_MQTT_Data temp = {"temp", TYPE_FLOAT, {.float_value = 0.0f}};
 OneNET_MQTT_Data CO = {"CO", TYPE_FLOAT, {.float_value = 0.0f}};
-OneNET_MQTT_Data temp_scope = {"temp_scope", TYPE_INT, {.int_value = 25}};
-OneNET_MQTT_Data smoke_scope = {"smoke_scope", TYPE_INT, {.int_value = 10}};
-OneNET_MQTT_Data co_scope = {"co_scope", TYPE_INT, {.int_value = 10}};
+OneNET_MQTT_Data temp_scope = {"temp_scope", TYPE_INT, {.int_value = 0}};
+OneNET_MQTT_Data smoke_scope = {"smoke_scope", TYPE_INT, {.int_value = 0}};
+OneNET_MQTT_Data co_scope = {"co_scope", TYPE_INT, {.int_value = 0}};
 
 /**   
   * @简要  	onenet产品的属性值指针数组和数组大小
@@ -81,9 +79,9 @@ OneNET_MQTT_Data *onenet_data_array[] = {
   * @注意	这里后面的函数名字需要替换你自己的函数名字
   */
 #define wireless_serial_init    Usart2_Init
-#define wireless_delay_ms  		Delay_ms			
-#define wireless_send_data 		uart2_send_string	
-#define wireless_log_print		printf				
+#define wireless_delay_ms  		  Delay_ms			
+#define wireless_send_data 		  uart2_send_string	
+#define wireless_log_print		  printf				
 
 /**   
   * @简要  	无线模块串口接收数组缓存
@@ -177,7 +175,7 @@ uint8_t wireless_send_command(char *cmd, char *res, uint8_t sendCount, uint8_t c
 		if(wireless_get_receive_flag() == W_OK)                     //如果串口接收到换行回车为结尾的数据
 		{  
 #if ONENET_MQTT_SET_ENABLE			
-			if(wireless_get_onenet_command_flag() == W_OK) {WirelessStatus.receiveDataFlag = 1;return 0;}    //这里特殊判断是否有属性设置信息，优先级最高，直接中断当前AT指令
+			// if(wireless_get_onenet_command_flag() == W_OK) {WirelessStatus.receiveDataFlag = 1;return 0;}    //这里特殊判断是否有属性设置信息，优先级最高，直接中断当前AT指令
 #endif
 			if(strstr((const char *)W_RxBuffer, res) != NULL)		//若找到关键字
 			{		
@@ -201,7 +199,7 @@ uint8_t wireless_send_command(char *cmd, char *res, uint8_t sendCount, uint8_t c
   */
 void wireless_init(void)
 {
-	wireless_serial_init();     //无线模块串口初始化
+	// wireless_serial_init();     //无线模块串口初始化
   Delay_ms(500);
 	wireless_log_print("Start MQTT service\r\n");
 	//复位模块，清除所有状态
@@ -257,32 +255,19 @@ void wireless_error_handler(uint16_t error_code)
 	wireless_log_print("\r\n	End		\r\n");	
 }
 
-/**  
-  * @简要  无线模块系统事件处理函数
-  * @参数  	无
-  * @注意	无
-  * @返回值 无  
-  */
+/**
+ * @brief 无线系统错误处理函数
+ * @details 该函数用于检查和处理无线通信系统中的各种错误状态，
+ *          包括WiFi连接、MQTT连接和数据发布等错误。
+ */
 void wireless_system_handler(void)
 {
+	// 检查WiFi连接错误标志位，如果存在错误则打印相应错误信息
 	if(WirelessStatus.error_code & ERROR_WiFi_CONNECT) wireless_log_print("ERROR_WiFi_CONNECT:	WIFI DISCONNECT\r\n");
+	// 检查MQTT连接错误标志位，如果存在错误则打印相应错误信息
 	if(WirelessStatus.error_code & ERROR_MQTT_CONNECT) wireless_log_print("ERROR_MQTT_CONNECT:	MQTT DISCONNECT\r\n");
+	// 检查发布错误标志位，如果存在错误则打印相应错误信息
 	if(WirelessStatus.error_code & ERROR_PUBLISH) wireless_log_print("ERROR_PUBLISH\r\n");
-}
-
-/**  
-  * @简要  无线模块传给onenet云平台数据处理
-  * @参数  	无
-  * @注意	这里统一修改有关onenet平台的属性值，然后统一上报数据
-  * @返回值 无  
-  */
-void wireless_onenet_data_handler(void)
-{ 
-	temp.value.float_value = temp_value;       	//赋值给onenet对应的属性值，注意属性的数据类型
-	smoke.value.float_value = smoke_value;       		//赋值给onenet对应的属性值，注意属性的数据类型
-	CO.value.float_value = co_value;       		//赋值给onenet对应的属性值，注意属性的数据类型
-	flame.value.bool_value = fire_status;       			//赋值给onenet对应的属性值，注意属性的数据类型
-	// humidity.value.float_value = dht11_data.humi;         			//赋值给onenet对应的属性值，注意属性的数据类型
 }
 
 /**   
@@ -300,10 +285,10 @@ void wireless_publish_data(void)
 {
 	#define BUFFER_SIZE 512
 	#define AT_COMMAND_SIZE 256
-    uint16_t bufferPos = 0;
+  uint16_t bufferPos = 0;
 	uint16_t atCommandPos = 0;
-    char globalBuffer[BUFFER_SIZE];
-    char atCommand[AT_COMMAND_SIZE];
+  static char globalBuffer[BUFFER_SIZE];
+  static char atCommand[AT_COMMAND_SIZE];
 	static uint8_t error_send_count = 0; 
 	
     bufferPos += snprintf(globalBuffer + bufferPos, BUFFER_SIZE - bufferPos, "{\"id\":\"123\",\"params\":{"); // 拼接JSON数据
@@ -380,39 +365,6 @@ uint8_t wireless_get_onenet_command_flag(void)
 	return !W_OK;		
 }
 
-
- /* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
 /**   
   * @简要  属性设置接收信息-提取id号
   * @参数  	char *jsonData：json数据
@@ -446,39 +398,6 @@ uint32_t wireless_get_command_id(char *jsonData)
     return cmd_id;
 }
 
-
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
-/* ********************************** */
 /**   
   * @简要  根据属性设置信息-提取命令内容
   * @参数  	char *jsonData：json数据
@@ -571,36 +490,11 @@ void wireless_receiver_command_extract(char *jsonData)
   */
 void wireless_receive_command_respond(uint32_t respond_id, uint16_t code, char *msg)
 {
-	char jsonData[256] = {0};
+	static char jsonData[256] = {0};
 	snprintf(jsonData, sizeof(jsonData),  
 					 "%s,\"{\\\"id\\\":\\\"%d\\\"\\,\\\"code\\\":%d\\,\\\"msg\\\":\\\"%s\\\"}\",0,0\r\n",  
 					 ONENET_MQTT_PUB_SET, respond_id, code, msg);
 	wireless_send_command(jsonData, "OK", 1, W_TRUE, 50, W_ENABLE);
-}
-
-/**  
-  * @简要  无线模块命令控制
-  * @参数  	无
-  * @注意	这里会在接收到属性设置信息后执行函数，根据提取后的指令，执行不同的操作，最后需要修改对应的数据值
-  * @返回值 无  
-  */
-void wireless_command_control(void)
-{
-	// if(ChuangLian_Control.value.bool_value == W_TRUE) 			ChuangLian_Control_ON();
-	// else if(ChuangLian_Control.value.bool_value == W_FALSE) 	ChuangLian_Control_OFF();
-	
-	// if(JiaShiQi_Control.value.bool_value == W_TRUE) 			JiaShiQi_Control_ON();
-	// else if(JiaShiQi_Control.value.bool_value == W_FALSE) 		JiaShiQi_Control_OFF();
-	
-	// if(DiaoDeng_Control.value.int_value >= 0 && DiaoDeng_Control.value.int_value <= 100) 	DiaoDeng_Control_PWM(DiaoDeng_Control.value.int_value);
-
-    Temp_TH = temp_scope.value.int_value;    // 注意类型转换
-    MQ2_TH = smoke_scope.value.int_value;
-    MQ7_TH = co_scope.value.int_value;
-    wireless_publish_data();  // 收到设置后立即上报新阈值
-    // 可以在这里添加 LED 指示、串口打印等调试信息
-    printf("Temp=%.2f, Smoke=.2%f, CO=.2%f\r\n", Temp_TH, MQ2_TH, MQ7_TH);
-  
 }
 
 /**   
@@ -616,45 +510,93 @@ void wireless_command_control(void)
   */
 void wireless_processing_command(void)
 {
-		char *jsonData = NULL;
-		uint32_t cmd_id;
-		jsonData = strstr((const char*)W_RxBuffer, ONENET_MQTT_REVEIVE_SET_TOPIC);   //先截取出属性设置部分的字符串
-		if(jsonData == NULL) strchr((const char*)W_RxBuffer, '{');	//提取json数据
-		else jsonData = strchr((const char*)jsonData, '{');	//提取json数据
-		wireless_log_print("jsonData:\r\n%s\r\n",jsonData);			//显示接收到的json数据
-		cmd_id = wireless_get_command_id(jsonData);					//获得命令的id号
-		wireless_receiver_command_extract(jsonData);				//提取指令		
-		wireless_receive_command_respond(cmd_id, 200, "success");	//回应onenet	
+  char *jsonData = NULL;
+  uint32_t cmd_id;
+  jsonData = strstr((const char*)W_RxBuffer, ONENET_MQTT_REVEIVE_SET_TOPIC);   //先截取出属性设置部分的字符串
+  if(jsonData == NULL) strchr((const char*)W_RxBuffer, '{');	//提取json数据
+  else jsonData = strchr((const char*)jsonData, '{');	//提取json数据
+  wireless_log_print("jsonData:\r\n%s\r\n",jsonData);			//显示接收到的json数据
+  cmd_id = wireless_get_command_id(jsonData);					//获得命令的id号
+  wireless_receiver_command_extract(jsonData);				//提取指令		
+  wireless_receive_command_respond(cmd_id, 200, "success");	//回应onenet	
 }
 
 #endif
 
-/**   
-  * @简要  无线模块串口接收数据处理函数
-  * @参数  	无
-  * @注意	在接收到数据后，判断是什么内容，根据对应内容执行对应的操作，最后清除接收数据缓存
-  * @返回值 无  
+/**
+  * @brief  检查并提取 OneNET 属性设置指令中的 JSON 数据指针
+  * @param  无（从全局 W_RxBuffer 中查找）
+  * @retval JSON 字符串指针（指向 W_RxBuffer 内部），无指令时返回 NULL
+  * @warning 返回的指针指向 W_RxBuffer 内部，调用方必须在 wireless_clear_buffer()
+  *          之前+将数据复制到自己的缓冲区中。
+  * @example 原始数据: +MQTTSUBRECV:0,"$sys/.../set",63,{"id":"4",...}
+  *          返回值指向: {"id":"4","version":"1.0","params":{...}}
   */
+char* wireless_get_command_json(void)
+{
+#if ONENET_MQTT_SET_ENABLE
+  char *Json_Data = NULL;
+
+  /* 检查是否为属性设置指令 */
+  if(wireless_get_onenet_command_flag() != W_OK)
+  {
+    return NULL;
+  }
+
+  /*  从原始数据中定位 JSON 起始位置 '{'*/
+  Json_Data = strstr((const char*)W_RxBuffer, ONENET_MQTT_REVEIVE_SET_TOPIC);
+  if(Json_Data == NULL)
+  {
+    /* 备选：直接从缓冲区查找第一个 '{' */
+    Json_Data = strchr((const char*)W_RxBuffer, '{');
+  }
+  else
+  {
+    /* 从 topic 之后查找 '{' */
+    Json_Data = strchr((const char*)Json_Data, '{');
+  }
+  return Json_Data;
+
+#else
+  return NULL;
+#endif
+}
+
+/**
+ * @brief 无线数据接收处理函数
+ *        该函数用于处理无线数据的接收，主要检查WIFI和MQTT的连接状态，
+ *        并根据连接状态更新错误标志位和打印相应的日志信息。
+ */
 void wireless_receive_data_handler(void)
 {
-	if(wireless_wifi_connect_status() == !W_OK) WirelessStatus.error_code |= ERROR_WiFi_CONNECT,wireless_log_print("ERROR_WiFi_CONNECT:	WIFI DISCONNECT\r\n");  
-	else if(wireless_wifi_connect_status() == W_OK) WirelessStatus.error_code &= ~ERROR_WiFi_CONNECT,wireless_log_print("WIFI GOT IP\r\n");     
-	
-	if(wireless_mqtt_connect_status() == !W_OK) WirelessStatus.error_code |= ERROR_MQTT_CONNECT,wireless_log_print("ERROR_MQTT_CONNECT:	MQTT DISCONNECT\r\n");    
-	else if(wireless_mqtt_connect_status() == W_OK) WirelessStatus.error_code &= ~ERROR_MQTT_CONNECT,wireless_log_print("+MQTTCONNECTED:0,1,\"mqtts.heclouds.com\",\"1883\",\"\",1\r\n");   
-#if ONENET_MQTT_SET_ENABLE
-	if(wireless_get_onenet_command_flag() == W_OK)	//判断是命令数据
-	{
-		wireless_processing_command();			//处理数据
-		wireless_command_control();				//执行命令
-	}
-#endif
-	wireless_clear_buffer();		//清除无线模块接收数据缓存	
+  /* ---- 判断 WIFI 连接状态 ---- */
+  if(wireless_wifi_connect_status() == !W_OK)  // 检查WIFI连接是否正常
+  {
+    WirelessStatus.error_code |= ERROR_WiFi_CONNECT;  // 如果WIFI未连接，设置对应的错误标志位
+    wireless_log_print("ERROR_WiFi_CONNECT: WIFI DISCONNECT\r\n");  // 打印WIFI断开连接的错误日志
+  }
+  else
+  {
+    WirelessStatus.error_code &= ~ERROR_WiFi_CONNECT;  // 如果WIFI已连接，清除对应的错误标志位
+    wireless_log_print("WIFI GOT IP\r\n");  // 打印WIFI已获取IP的日志
+  }
+
+  /* ---- 判断 MQTT 连接状态 ---- */
+  if(wireless_mqtt_connect_status() == !W_OK)  // 检查MQTT连接是否正常
+  {
+    WirelessStatus.error_code |= ERROR_MQTT_CONNECT;  // 如果MQTT未连接，设置对应的错误标志位
+    wireless_log_print("ERROR_MQTT_CONNECT: MQTT DISCONNECT\r\n");  // 打印MQTT断开连接的错误日志
+  }
+  else if (wireless_mqtt_connect_status() == W_OK)  // 如果MQTT已连接
+  {
+    WirelessStatus.error_code &= ~ERROR_MQTT_CONNECT;  // 清除对应的错误标志位
+    wireless_log_print("+MQTTCONNECTED:0,1,\"mqtts.heclouds.com\",\"1883\",\"\",1\r\n");  // 打印MQTT连接成功的日志信息
+  }
 }
 
 /**  
   * @简要  无线模块接收函数
-  * @参数  	uint8_t byte：接收的字节
+  * @参数  	uint8_t byte：传入要存放数据的变量
   * @注意	放在无线模块串口中断中，参数传入串口接收的字节
   * @返回值 无  
   */
@@ -663,6 +605,7 @@ void wireless_receive_callback(uint8_t byte)
 	W_RxBuffer[W_RxDataCnt++] = byte;   //接收数据转存
 	if(W_RxDataCnt > RX_BUFFER_SIZE) 	//判断接收数据是否溢出
 	{
+    /* 如果溢出, 就清空数组 */
 		wireless_clear_buffer();
 	}				
 	// 检测到完整的行尾（\r\n）时，置位 1
@@ -673,21 +616,3 @@ void wireless_receive_callback(uint8_t byte)
 	}
 }
 
-///**  
-//  * @简要  串口2接收中断服务函数
-//  * @参数  	无
-//  * @注意	将无线模块接收回调函数放在此中断的接收中
-//  * @返回值 无  
-//  */
-//void USART2_IRQHandler(void)
-//{
-//	uint8_t data = 0;
-//	if (USART_GetITStatus(USART2, USART_IT_RXNE) == SET)		
-//	{
-//		data = USART_ReceiveData(USART2);
-//		/* 将无线模块接收数据函数放在串口接收中断中，接收数据 */
-//		wireless_receive_callback(data);
-//			
-//		USART_ClearITPendingBit(USART1, USART_IT_RXNE);																	
-//	}
-//}

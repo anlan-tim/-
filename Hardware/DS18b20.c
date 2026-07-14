@@ -1,6 +1,6 @@
 #include "DS18b20.h"
 
-float temp_value = 0;
+// float temp_value = 0;
 
 
 // GPIO输入模式配置
@@ -185,6 +185,79 @@ float DS18B20_Get_Temp1(void)
         temperature = tem / 10.0f;
     else
         temperature = -tem / 10.0f;
-    temp_value = roundf(temperature * 100) / 100;
-    return temperature;
+    // temp_value = roundf(temperature * 100) / 100;
+    return roundf(temperature * 100) / 100;
 }
+
+/* 将 DS18B20_Get_Temp1 拆分成两部分, 中间的延时在实际调用处添加, 使用vtaskdelay */
+
+/**
+ * @brief  触发 DS18B20 温度转换（仅启动转换）
+ * @note   
+ *         内部仅包含 ~1ms 的 OneWire 位操作，调用时需 vTaskSuspendAll() 保护。
+ * @param  无
+ * @retval 无
+ */
+void DS18B20_Trigger_Conversion1(void)
+{
+    DS18B20_Start1();   // 复位 → 检查存在 → 发 Skip ROM(0xCC) → 发 Convert T(0x44)
+}
+
+/**
+ * @brief  读取 DS18B20 温度值（不含启动转换和等待）
+ * @note   内部仅包含 ~2ms 的 OneWire 位操作，调用时需 vTaskSuspendAll() 保护。
+ * @param  无
+ * @retval float 温度值（℃）
+ */
+float DS18B20_Read_Temperature1(void)
+{
+    uint8_t TL, TH;
+    short tem;
+    uint8_t temp_flag;   // 1 为正，0 为负
+
+    /* ---- OneWire 读时序（~2ms，不可被打断）---- */
+    DS18B20_Rst1();                         // 复位
+    DS18B20_Check1();                       // 检查存在
+    DS18B20_Write_Byte1(0xCC);              // 跳过 ROM
+    DS18B20_Write_Byte1(0xBE);              // 读取暂存器
+
+    TL = DS18B20_Read_Byte1();              // 读低字节
+    TH = DS18B20_Read_Byte1();              // 读高字节
+
+    /* ---- 温度计算（纯 CPU 运算，可被打断）---- */
+    if (TH > 7)   // 温度为负
+    {
+        TH = ~TH;
+        TL = ~TL;
+        temp_flag = 0;
+    }
+    else
+    {
+        temp_flag = 1;
+    }
+
+    tem = TH;
+    tem <<= 8;
+    tem += TL;
+
+    tem = (double)tem * 0.625;
+
+     /*
+     * DS18B20 12位分辨率，LSB = 0.0625°C
+     * 温度值 = 原始16位有符号值 × 0.0625
+     */
+    float temperature;
+    if (temp_flag)
+        temperature = (float)tem * 0.0625f;
+    else
+        temperature = -(float)tem * 0.0625f;
+    // float temperature;
+    // if (temp_flag)
+    //     temperature = tem / 10.0f;
+    // else
+    //     temperature = -tem / 10.0f;
+
+    return roundf(temperature * 100) / 100;
+}
+/* ***************************************************************************** */
+

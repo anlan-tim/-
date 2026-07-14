@@ -4,7 +4,7 @@
 #include "stm32f10x_gpio.h"
 #include "Delay.h"
 
-extern uint8_t  fire_status;
+// extern uint8_t  fire_status;
 
 /******************
 �?焰模块引脚宏定义

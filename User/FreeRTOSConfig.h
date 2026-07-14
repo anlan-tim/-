@@ -101,15 +101,14 @@
 
 #define configTICK_TYPE_WIDTH_IN_BITS 	1							//@TickType_t变量的数据类型,0:uint16_t,1:uint32_t,2:uint64_t
 
-#define configMAX_PRIORITIES		( 32 ) 							//可使用的最大优先级
+#define configMAX_PRIORITIES		( 16 ) 							//可使用的最大优先级
 #define configMINIMAL_STACK_SIZE	( ( unsigned short ) 128 )   	//是128字，并非字节 即128*4个字节，堆栈大小以字为单位
 	
 #define	configAPPLICATION_ALLOCATED_HEAP	0						//@定义为1:需要自行定义uint8_t ucHeap[configTOTAL_HEAP_SIZE],并定义起始地址,若为0,则由系统自己选定起始地址
-#define configTOTAL_HEAP_SIZE		( ( size_t ) ( 16 * 1024 ) )	//@堆内存分配的数组大小(给堆分配多少)
+#define configTOTAL_HEAP_SIZE		( ( size_t ) ( 10 * 1024 ) )	//@堆内存分配的数组大小(给堆分配多少)
 #define configSTACK_DEPTH_TYPE 		uint32_t						//@定义存储栈大小的数据类型
 
 #define configMAX_TASK_NAME_LEN		( 16 )							//@任务名最大长度
-#define configUSE_TRACE_FACILITY	0
 
 #define configIDLE_SHOULD_YIELD		1 //@1:空闲任务执行一个循环后主动让出位置给其他同优先级的用户任务  0:空闲优先级和其他优先级相同,和同优先级的用户任务轮流来,一人一个时间片
 
@@ -120,14 +119,14 @@
 #define configUSE_TASK_NOTIFICATIONS 1 //开启任务通知功能，默认开启
 
 
-#define configUSE_MUTEXES           0  //互斥信号量开关
+#define configUSE_MUTEXES           1  //互斥信号量开关
 
 
                                            
 #define configUSE_RECURSIVE_MUTEXES			0   //使用递归互斥信号量 
 
 
-#define configUSE_COUNTING_SEMAPHORES		0  //为1时使用计数信号量
+#define configUSE_COUNTING_SEMAPHORES		1  //为1时使用计数信号量
 
 /* 设置可以注册的信号量和消息队列个数 */
 #define configQUEUE_REGISTRY_SIZE			10                                 
@@ -149,7 +148,7 @@
  * 大于0时启用堆栈溢出检测功能，如果使用此功能 
  * 用户必须提供一个栈溢出钩子函数，如果使用的话
  * 此值可以为1或者2，因为有两种栈溢出检测方法 */
-#define configCHECK_FOR_STACK_OVERFLOW		 0   
+#define configCHECK_FOR_STACK_OVERFLOW		 1   
 
 
 /********************************************************************
@@ -163,7 +162,7 @@ extern uint32_t FreeRTOSRunTimeTicks;
 #define portGET_RUN_TIME_COUNTER_VALUE()                FreeRTOSRunTimeTicks
 #endif   
  //启用可视化跟踪调试
-#define configUSE_TRACE_FACILITY			 0    
+#define configUSE_TRACE_FACILITY			 0    // vTaskList() 
 #define configUSE_STATS_FORMATTING_FUNCTIONS            0  /* 1: configUSE_TRACE_FACILITY为1时，会编译vTaskList()和vTaskGetRunTimeStats()函数, 默认: 0 */
 /* 与宏configUSE_TRACE_FACILITY同时为1时会编译下面3个函数
  * prvWriteNameToBuffer()

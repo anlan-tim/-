@@ -1,5 +1,6 @@
 *** Using Compiler 'V5.06 update 6 (build 750)', folder: 'E:\Keil_v5\ARM\ARMCC\Bin'
 Build target 'Target 1'
+assembling startup_stm32f10x_md.s...
 compiling stm32f10x_cec.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
@@ -8,44 +9,43 @@ compiling stm32f10x_can.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
 Library\stm32f10x_can.c: 0 warnings, 1 error
-compiling misc.c...
-.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-Library\misc.c: 0 warnings, 1 error
-compiling stm32f10x_bkp.c...
-.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-Library\stm32f10x_bkp.c: 0 warnings, 1 error
-assembling startup_stm32f10x_md.s...
-compiling stm32f10x_exti.c...
-.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-Library\stm32f10x_exti.c: 0 warnings, 1 error
 compiling system_stm32f10x.c...
 Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
 Start\system_stm32f10x.c: 0 warnings, 1 error
-compiling stm32f10x_adc.c...
-.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-Library\stm32f10x_adc.c: 0 warnings, 1 error
-compiling stm32f10x_dbgmcu.c...
-.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-Library\stm32f10x_dbgmcu.c: 0 warnings, 1 error
-compiling stm32f10x_crc.c...
-.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-Library\stm32f10x_crc.c: 0 warnings, 1 error
+compiling core_cm3.c...
 compiling stm32f10x_dac.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
 Library\stm32f10x_dac.c: 0 warnings, 1 error
+compiling stm32f10x_adc.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Library\stm32f10x_adc.c: 0 warnings, 1 error
+compiling stm32f10x_bkp.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Library\stm32f10x_bkp.c: 0 warnings, 1 error
+compiling stm32f10x_dbgmcu.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Library\stm32f10x_dbgmcu.c: 0 warnings, 1 error
 compiling stm32f10x_dma.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
 Library\stm32f10x_dma.c: 0 warnings, 1 error
-compiling core_cm3.c...
+compiling misc.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Library\misc.c: 0 warnings, 1 error
+compiling stm32f10x_crc.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Library\stm32f10x_crc.c: 0 warnings, 1 error
+compiling stm32f10x_exti.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Library\stm32f10x_exti.c: 0 warnings, 1 error
 compiling stm32f10x_flash.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
@@ -66,22 +66,18 @@ compiling stm32f10x_iwdg.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
 Library\stm32f10x_iwdg.c: 0 warnings, 1 error
-compiling stm32f10x_pwr.c...
-.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-Library\stm32f10x_pwr.c: 0 warnings, 1 error
 compiling stm32f10x_rcc.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
 Library\stm32f10x_rcc.c: 0 warnings, 1 error
+compiling stm32f10x_pwr.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Library\stm32f10x_pwr.c: 0 warnings, 1 error
 compiling stm32f10x_rtc.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
 Library\stm32f10x_rtc.c: 0 warnings, 1 error
-compiling stm32f10x_spi.c...
-.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
-Library\stm32f10x_spi.c: 0 warnings, 1 error
 compiling stm32f10x_sdio.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
@@ -90,6 +86,10 @@ compiling stm32f10x_tim.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
 Library\stm32f10x_tim.c: 0 warnings, 1 error
+compiling stm32f10x_spi.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Library\stm32f10x_spi.c: 0 warnings, 1 error
 compiling stm32f10x_usart.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
@@ -102,6 +102,10 @@ compiling Delay.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
 System\Delay.c: 0 warnings, 1 error
+compiling timer.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+System\timer.c: 0 warnings, 1 error
 compiling usart.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
@@ -119,6 +123,30 @@ compiling OLED.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
 Hardware\OLED.c: 0 warnings, 1 error
+compiling AD.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Hardware\AD.c: 0 warnings, 1 error
+compiling beep.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Hardware\beep.c: 0 warnings, 1 error
+compiling FIRE.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Hardware\FIRE.c: 0 warnings, 1 error
+compiling mq2.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Hardware\mq2.c: 0 warnings, 1 error
+compiling MQ7.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Hardware\MQ7.c: 0 warnings, 1 error
+compiling driver_wireless.c...
+.\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+   #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
+Hardware\driver_wireless.c: 0 warnings, 1 error
 compiling main.c...
 .\Start\stm32f10x.h(96): error:  #35: #error directive: "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
@@ -132,14 +160,42 @@ compiling freertos_demo.c...
    #error "Please select first the target STM32F10x device used in your application (in stm32f10x.h file)"
 User\freertos_demo.c: 0 warnings, 1 error
 compiling heap_4.c...
+.\User\FreeRTOSConfig.h(166): warning:  #47-D: incompatible redefinition of macro "configUSE_TRACE_FACILITY"  (declared at line 112)
+  #define configUSE_TRACE_FACILITY			 0    
+FreeRTOS\portable\heap_4.c: 1 warning, 0 errors
+compiling cJSON.c...
 compiling croutine.c...
-compiling list.c...
+.\User\FreeRTOSConfig.h(166): warning:  #47-D: incompatible redefinition of macro "configUSE_TRACE_FACILITY"  (declared at line 112)
+  #define configUSE_TRACE_FACILITY			 0    
+FreeRTOS\source\croutine.c: 1 warning, 0 errors
 compiling event_groups.c...
-compiling timers.c...
-compiling stream_buffer.c...
-compiling queue.c...
-compiling tasks.c...
+.\User\FreeRTOSConfig.h(166): warning:  #47-D: incompatible redefinition of macro "configUSE_TRACE_FACILITY"  (declared at line 112)
+  #define configUSE_TRACE_FACILITY			 0    
+FreeRTOS\source\event_groups.c: 1 warning, 0 errors
 compiling port.c...
-".\Objects\Project.axf" - 32 Error(s), 0 Warning(s).
+.\User\FreeRTOSConfig.h(166): warning:  #47-D: incompatible redefinition of macro "configUSE_TRACE_FACILITY"  (declared at line 112)
+  #define configUSE_TRACE_FACILITY			 0    
+FreeRTOS\portable\ARM_CM3\port.c: 1 warning, 0 errors
+compiling list.c...
+.\User\FreeRTOSConfig.h(166): warning:  #47-D: incompatible redefinition of macro "configUSE_TRACE_FACILITY"  (declared at line 112)
+  #define configUSE_TRACE_FACILITY			 0    
+FreeRTOS\source\list.c: 1 warning, 0 errors
+compiling timers.c...
+.\User\FreeRTOSConfig.h(166): warning:  #47-D: incompatible redefinition of macro "configUSE_TRACE_FACILITY"  (declared at line 112)
+  #define configUSE_TRACE_FACILITY			 0    
+FreeRTOS\source\timers.c: 1 warning, 0 errors
+compiling stream_buffer.c...
+.\User\FreeRTOSConfig.h(166): warning:  #47-D: incompatible redefinition of macro "configUSE_TRACE_FACILITY"  (declared at line 112)
+  #define configUSE_TRACE_FACILITY			 0    
+FreeRTOS\source\stream_buffer.c: 1 warning, 0 errors
+compiling queue.c...
+.\User\FreeRTOSConfig.h(166): warning:  #47-D: incompatible redefinition of macro "configUSE_TRACE_FACILITY"  (declared at line 112)
+  #define configUSE_TRACE_FACILITY			 0    
+FreeRTOS\source\queue.c: 1 warning, 0 errors
+compiling tasks.c...
+.\User\FreeRTOSConfig.h(166): warning:  #47-D: incompatible redefinition of macro "configUSE_TRACE_FACILITY"  (declared at line 112)
+  #define configUSE_TRACE_FACILITY			 0    
+FreeRTOS\source\tasks.c: 1 warning, 0 errors
+".\Objects\Project.axf" - 39 Error(s), 9 Warning(s).
 Target not created.
 Build Time Elapsed:  00:00:03
