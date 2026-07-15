@@ -2,36 +2,17 @@
  * @Author: anlan
  * @Date: 2026-05-18 12:56:55
  * @LastEditors: anlan
- * @LastEditTime: 2026-07-08 23:09:35
- * @FilePath: \00 - FreeRTOS工程模板\System\Delay.c
+ * @LastEditTime: 2026-07-15 10:21:04
+ * @FilePath: \Home-Fire-Alarm-Design\System\Delay.c
  * @Description: 
  * @cutom_string_obkrol: 
  * Copyright © 2024 anlan. All rights reserved.
  */
 #include "stm32f10x.h"
 #include "Delay.h"
+#include "timer.h"
 
-// 初始化延时用的定时器（TIM4，1µs精度）
-/**
-  * @brief  初始化TIM4定时器，用于实现延时功能
-  * @param  无
-  * @retval 无
-  */
-void Delay_Init(void)
-{
-    // 使能TIM4的时钟
-    RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM4, ENABLE);
 
-    // 定义定时器基本初始化结构体变量
-    TIM_TimeBaseInitTypeDef TIM_TimeBaseStructure;
-    TIM_TimeBaseStructure.TIM_Period = 65535;           // 16位最大重装载值
-    TIM_TimeBaseStructure.TIM_Prescaler = 72 - 1;       // 72MHz / 72 = 1MHz → 1µs
-    TIM_TimeBaseStructure.TIM_ClockDivision = TIM_CKD_DIV1;
-    TIM_TimeBaseStructure.TIM_CounterMode = TIM_CounterMode_Up;
-    TIM_TimeBaseInit(TIM4, &TIM_TimeBaseStructure);
-
-    TIM_Cmd(TIM4, ENABLE);  // 启动定时器
-}
 
 /**
  * @brief 微秒级延时函数

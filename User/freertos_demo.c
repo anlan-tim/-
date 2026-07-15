@@ -2,8 +2,8 @@
  * @Author: anlan
  * @Date: 2026-05-06 21:59:33
  * @LastEditors: anlan
- * @LastEditTime: 2026-07-14 14:44:27
- * @FilePath: \00 - FreeRTOS工程模板\User\freertos_demo.c
+ * @LastEditTime: 2026-07-14 23:32:43
+ * @FilePath: \Home-Fire-Alarm-Design\User\freertos_demo.c
  * @Description:
  * @cutom_string_obkrol:
  * Copyright (C) 2024 anlan. All rights reserved.
@@ -33,7 +33,6 @@ volatile uint8_t g_alarm_active = 0;  // 0=正常, 1=报警中（Sensor_Task 写入，Ala
 /* 用于缓冲区数据访问控制的互斥量句柄 */
 SemaphoreHandle_t sensor_mutex; // 保护传感器数据g_Temp...
 SemaphoreHandle_t threshold_mutex; // 保护阈值 TEMP_TH/SMOKE_TH/CO_TH
-SemaphoreHandle_t oled_mutex; // 保护 OLED I2C 总线
 SemaphoreHandle_t printf_mutex; // 保护 串口1输出
 SemaphoreHandle_t wireless_rx_sem;    // 二值信号量：USART2 ISR → Wireless_Rx_Task
 SemaphoreHandle_t uart2_mutex; //防止Cloud_Task 和 Command_Task 竞争使用串口2
@@ -108,13 +107,6 @@ void freertos_start(void)
     if (threshold_mutex == NULL)
     {
         printf("threshold_mutex互斥信号量创建失败...\r\n");
-    }
-
-    /* 保护 OLED（I2C 不能并发） */
-    oled_mutex = xSemaphoreCreateMutex();
-    if (oled_mutex == NULL)
-    {
-        printf("oled_mutex互斥信号量创建失败...\r\n");
     }
 
     /* 保护 USART1 输出 */
@@ -376,7 +368,6 @@ void Sensor_Task(void *pvParameters)
  * 报警判断由 Sensor_Task 负责
  * 云端上报由 Cloud_Task 负责
  * 根据 g_alarm_active 决定显示"正常"还是"报警"
- * oled_mutex 保护所有 OLED 操作
  * sensor_mutex 保护传感器数据读取
  */
 void Display_Task(void *pvParameters)
@@ -412,73 +403,67 @@ void Display_Task(void *pvParameters)
         alarm_disp = g_alarm_active;
 
         /* 更新 OLED */
-		if (xSemaphoreTake(oled_mutex, pdMS_TO_TICKS(100)) == pdTRUE)
-		{
-			/********* 温度值显示 **************************************************/
-			OLED_ClearArea(40, 0, 42, 16);//清空特定区域
-			OLED_ShowFloatNum(40, 0, temp_disp, 2, 1, OLED_8X16);//显示温度
-            /* 温度状态显示判断 */
-            if(alarm_disp && (temp_disp > TEMP_TH))
-            {
-                // 清除原"℃"区域
-                OLED_ClearArea(82, 0, 28, 16);
-                OLED_ShowChinese_14(82, 0, "报警");
-            }
-            else
-            {
-                OLED_ClearArea(82, 0, 28, 16);
-                OLED_ShowChinese_14(82, 0, "℃");
-            }
+        /********* 温度值显示 **************************************************/
+        OLED_ClearArea(40, 0, 42, 16);//清空特定区域
+        OLED_ShowFloatNum(40, 0, temp_disp, 2, 1, OLED_8X16);//显示温度
+        /* 温度状态显示判断 */
+        if(alarm_disp && (temp_disp > TEMP_TH))
+        {
+            // 清除原"℃"区域
+            OLED_ClearArea(82, 0, 28, 16);
+            OLED_ShowChinese_14(82, 0, "报警");
+        }
+        else
+        {
+            OLED_ClearArea(82, 0, 28, 16);
+            OLED_ShowChinese_14(82, 0, "℃");
+        }
 
-			/********* 烟雾浓度值显示 **************************************************/
-			OLED_ClearArea(40, 17, 56, 16);//清空特定区域
-			OLED_ShowFloatNum(40, 17, smoke_disp, 2, 2, OLED_8X16);//显示烟雾浓度
-            /* 烟雾状态显示判断 */
-            if(alarm_disp && (smoke_disp > SMOKE_TH))
-            {
-                // 清除原“ppm”区域
-                OLED_ClearArea(88, 17, 28, 16); 
-                OLED_ShowChinese_14(88, 17, "报警");
-            }
-            else
-            {
-                OLED_ClearArea(88, 17, 28, 16); 
-                OLED_ShowString(88, 14, "ppm", OLED_8X16);
-            }
+        /********* 烟雾浓度值显示 **************************************************/
+        OLED_ClearArea(40, 17, 56, 16);//清空特定区域
+        OLED_ShowFloatNum(40, 17, smoke_disp, 2, 2, OLED_8X16);//显示烟雾浓度
+        /* 烟雾状态显示判断 */
+        if(alarm_disp && (smoke_disp > SMOKE_TH))
+        {
+            // 清除原“ppm”区域
+            OLED_ClearArea(88, 17, 28, 16); 
+            OLED_ShowChinese_14(88, 17, "报警");
+        }
+        else
+        {
+            OLED_ClearArea(88, 17, 28, 16); 
+            OLED_ShowString(88, 14, "ppm", OLED_8X16);
+        }
 
-			/********* 一氧化碳浓度值显示 **************************************************/
-			OLED_ClearArea(40, 32, 56, 16);//清空特定区域
-			OLED_ShowFloatNum(40, 32, co_disp, 2, 2, OLED_8X16);//显示CO浓度
-            /* 一氧化碳状态显示判断 */
-            if(alarm_disp && (co_disp > CO_TH))
-            {
-                // 清除原“ppm”区域
-                OLED_ClearArea(88, 30, 28, 16);
-                OLED_ShowChinese_14(88, 32, "报警");
-            }
-            else
-            {
-                OLED_ClearArea(88, 32, 28, 16);
-                OLED_ShowString(88, 30, "ppm", OLED_8X16);
-            }
+        /********* 一氧化碳浓度值显示 **************************************************/
+        OLED_ClearArea(40, 32, 56, 16);//清空特定区域
+        OLED_ShowFloatNum(40, 32, co_disp, 2, 2, OLED_8X16);//显示CO浓度
+        /* 一氧化碳状态显示判断 */
+        if(alarm_disp && (co_disp > CO_TH))
+        {
+            // 清除原“ppm”区域
+            OLED_ClearArea(88, 30, 28, 16);
+            OLED_ShowChinese_14(88, 32, "报警");
+        }
+        else
+        {
+            OLED_ClearArea(88, 32, 28, 16);
+            OLED_ShowString(88, 30, "ppm", OLED_8X16);
+        }
 
-			/********* 火焰状态显示 **************************************************/
-			if(alarm_disp && (fire_disp == 1))//检测到高电平
-			{
-				OLED_ClearArea(40, 50, 28, 16);
-                OLED_ShowChinese_14(40, 50, "报警");
-			}
-			else
-			{
-				OLED_ClearArea(40, 50, 28, 16);
-                OLED_ShowChinese_14(40, 50, "正常");
-			}
+        /********* 火焰状态显示 **************************************************/
+        if(alarm_disp && (fire_disp == 1))//检测到高电平
+        {
+            OLED_ClearArea(40, 50, 28, 16);
+            OLED_ShowChinese_14(40, 50, "报警");
+        }
+        else
+        {
+            OLED_ClearArea(40, 50, 28, 16);
+            OLED_ShowChinese_14(40, 50, "正常");
+        }
 
 			OLED_Update();// 更新屏幕
-
-            /* 释放oled_mutex互斥量 */
-            xSemaphoreGive(oled_mutex);
-        }
 		
         /* 每500毫秒刷新一次 */
         vTaskDelay(pdMS_TO_TICKS(500));
@@ -573,6 +558,7 @@ void Command_Task(void *pvParameters)
     while(1)
     {
         /* === 阻塞等待指令（队列为空时让出 CPU）=== */
+        /* 接收队列数据 */
         ret = xQueueReceive(command_queue, json_buffer, portMAX_DELAY);
         if (ret != pdTRUE)
             continue;

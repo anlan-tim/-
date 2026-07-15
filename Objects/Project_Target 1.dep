@@ -1128,7 +1128,7 @@ I (E:\MDK5\mdk5.37\ARM\ARMCC\include\ctype.h)(0x60252376)
 I (E:\MDK5\mdk5.37\ARM\ARMCC\include\float.h)(0x6025237E)
 I (Hardware\cJSON.h)(0x69A96F86)
 I (E:\MDK5\mdk5.37\ARM\ARMCC\include\stddef.h)(0x6025237E)
-F (.\Hardware\driver_wireless.c)(0x6A55D8AF)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware -I .\FreeRTOS\include -I .\FreeRTOS\portable\ARM_CM3 -I .\FreeRTOS\portable -I .\FreeRTOS\source-IE:\MDK5\pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="536" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o .\objects\driver_wireless.o --omf_browse .\objects\driver_wireless.crf --depend .\objects\driver_wireless.d)
+F (.\Hardware\driver_wireless.c)(0x6A55D96C)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware -I .\FreeRTOS\include -I .\FreeRTOS\portable\ARM_CM3 -I .\FreeRTOS\portable -I .\FreeRTOS\source-IE:\MDK5\pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="536" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o .\objects\driver_wireless.o --omf_browse .\objects\driver_wireless.crf --depend .\objects\driver_wireless.d)
 I (.\Start\stm32f10x.h)(0x4D783CB4)
 I (.\Start\core_cm3.h)(0x4D523B58)
 I (E:\MDK5\mdk5.37\ARM\ARMCC\include\stdint.h)(0x6025237E)
@@ -1279,7 +1279,7 @@ I (E:\MDK5\mdk5.37\ARM\ARMCC\include\stdio.h)(0x60252374)
 I (.\Hardware\driver_wireless.h)(0x6A4F84E1)
 F (.\User\stm32f10x_it.h)(0x4D99A59E)()
 F (.\User\FreeRTOSConfig.h)(0x6A54DA0C)()
-F (.\User\freertos_demo.c)(0x6A55D802)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware -I .\FreeRTOS\include -I .\FreeRTOS\portable\ARM_CM3 -I .\FreeRTOS\portable -I .\FreeRTOS\source-IE:\MDK5\pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="536" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o .\objects\freertos_demo.o --omf_browse .\objects\freertos_demo.crf --depend .\objects\freertos_demo.d)
+F (.\User\freertos_demo.c)(0x6A563609)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware -I .\FreeRTOS\include -I .\FreeRTOS\portable\ARM_CM3 -I .\FreeRTOS\portable -I .\FreeRTOS\source-IE:\MDK5\pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="536" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o .\objects\freertos_demo.o --omf_browse .\objects\freertos_demo.crf --depend .\objects\freertos_demo.d)
 I (User\freertos_demo.h)(0x6A50E381)
 I (.\Start\stm32f10x.h)(0x4D783CB4)
 I (.\Start\core_cm3.h)(0x4D523B58)

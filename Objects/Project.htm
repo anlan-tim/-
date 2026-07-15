@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\Project.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Project.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Tue Jul 14 14:35:53 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Tue Jul 14 21:13:49 2026
 <BR><P>
 <H3>Maximum Stack Usage =        488 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -1072,7 +1072,7 @@ Global Symbols
 <LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Delay_ms
 </UL>
 
-<P><STRONG><a name="[40]"></a>Display_Task</STRONG> (Thumb, 484 bytes, Stack size 16 bytes, freertos_demo.o(i.Display_Task))
+<P><STRONG><a name="[40]"></a>Display_Task</STRONG> (Thumb, 452 bytes, Stack size 16 bytes, freertos_demo.o(i.Display_Task))
 <BR><BR>[Stack]<UL><LI>Max Depth = 204<LI>Call Chain = Display_Task &rArr; OLED_ShowFloatNum &rArr; OLED_ShowNum &rArr; OLED_ShowChar &rArr; OLED_ShowImage &rArr; OLED_ClearArea
 </UL>
 <BR>[Calls]<UL><LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_f2d
@@ -1889,7 +1889,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> printfa.o(i.__0printf)
 </UL>
-<P><STRONG><a name="[10d]"></a>freertos_start</STRONG> (Thumb, 192 bytes, Stack size 16 bytes, freertos_demo.o(i.freertos_start))
+<P><STRONG><a name="[10d]"></a>freertos_start</STRONG> (Thumb, 170 bytes, Stack size 16 bytes, freertos_demo.o(i.freertos_start))
 <BR><BR>[Stack]<UL><LI>Max Depth = 256<LI>Call Chain = freertos_start &rArr; vTaskStartScheduler &rArr; prvCreateIdleTasks &rArr; xTaskCreate &rArr; prvCreateTask &rArr; pvPortMalloc &rArr; xTaskResumeAll &rArr; xTaskIncrementTick
 </UL>
 <BR>[Calls]<UL><LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xTaskCreate
