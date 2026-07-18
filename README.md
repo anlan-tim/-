@@ -2,7 +2,7 @@
  * @Author: anlan
  * @Date: 2026-07-14 17:42:42
  * @LastEditors: anlan
- * @LastEditTime: 2026-07-18 15:53:28
+ * @LastEditTime: 2026-07-18 15:58:00
  * @FilePath: \Home-Fire-Alarm-Design\README.md
  * @Description: 
  * @cutom_string_obkrol: 
@@ -61,3 +61,5 @@ ps:
 OLED屏幕会显示环境数据，当任意一项数据达到报警条件时，屏幕上也会实时显示报警字样；具体的代码执行逻辑就不一一介绍了
 
 云平台以及app链接：https://github.com/anlan-tim/Fire_alarm_app.git
+
+ps：本项目基于江协科技的标准库模板，还包括oled的驱动文件，driver_wireless文件的原作者不记得了。
