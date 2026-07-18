@@ -1,13 +1,3 @@
-<!--
- * @Author: anlan
- * @Date: 2026-07-14 17:42:42
- * @LastEditors: anlan
- * @LastEditTime: 2026-07-18 15:58:00
- * @FilePath: \Home-Fire-Alarm-Design\README.md
- * @Description: 
- * @cutom_string_obkrol: 
- * Copyright © 2024 anlan. All rights reserved.
--->
 # 家庭火灾报警系统的设计
 
 ## 项目简介

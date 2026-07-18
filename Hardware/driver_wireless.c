@@ -19,14 +19,14 @@
 
 /**   
   * @简要  	wifi信息和onenet云平台产品信息
-  * @注意   这里全部需要改成自己的 
+  * @注意   这里全部需要改成自己的 不知道怎么改的去b站搜教程
   */
 #define ONENET_MQTT_SET_ENABLE	1				//使能属性设置功能  	1-开启	0-关闭 	如不需使用属性设置功能，可以不使用cJson减少内存开销，以及加快运行速度
-#define WIFI_SSID "yuyu"					//WIFI用户名
-#define WIFI_PASSWORD "12345678"				//WIFI密码
-#define ONENET_MQTT_PRODUCT_ID "r6h7l7uB5G"		//OneNET MQTT产品ID
-#define ONENET_MQTT_DEVICE_NAME "dev1"	//OneNET MQTT设备名称
-#define ONENET_MQTT_TOKEN "version=2018-10-31&res=products%2Fr6h7l7uB5G%2Fdevices%2Fdev1&et=1867671586&method=md5&sign=UPpqkpNrqLSDNSHRJPYjxQ%3D%3D"//设备token		
+#define WIFI_SSID ""					//WIFI用户名
+#define WIFI_PASSWORD ""				//WIFI密码
+#define ONENET_MQTT_PRODUCT_ID ""		//OneNET MQTT产品ID
+#define ONENET_MQTT_DEVICE_NAME ""	//OneNET MQTT设备名称
+#define ONENET_MQTT_TOKEN ""//设备token		
 
 /**   
   * @简要  	连接onenet以及下发数据和上报数据的AT指令集
