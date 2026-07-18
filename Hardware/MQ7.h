@@ -4,7 +4,6 @@
 #include "AD.h"
 #include <math.h>
 
-// extern float co_value;
 
 #define MQ7_READ_TIMES	10  //MQ-7传感器ADC循环读取次数
 

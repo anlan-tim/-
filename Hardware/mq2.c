@@ -2,8 +2,8 @@
  * @Author: anlan
  * @Date: 2026-06-03 17:52:54
  * @LastEditors: anlan
- * @LastEditTime: 2026-07-11 16:14:10
- * @FilePath: \00 - FreeRTOS工程模板\Hardware\mq2.c
+ * @LastEditTime: 2026-07-16 21:23:00
+ * @FilePath: \Home-Fire-Alarm-Design\Hardware\mq2.c
  * @Description: 
  * @cutom_string_obkrol: 
  * Copyright ? 2024 anlan. All rights reserved.
@@ -11,8 +11,6 @@
 #include "mq2.h"
 
 
-
-// float smoke_value = 0;
 
 void MQ2_Init(void)
 {
@@ -51,12 +49,9 @@ float MQ2_GetData_PPM(void)
 	// 将ADC数值转换为电压值
 	float Vol = (tempData*5.0f)/4096.0f;
 	// 计算传感器电阻RS值
-	float RS = (5.0f-Vol)/(Vol*0.5);
+	float RS = (5.0f-Vol)*10.f/Vol;
 	// 获取洁净空气中的电阻值R0
 	float R0 = 10.0;
-//	float ppm = 613.9f * pow(RS/R0, -2.074f);// 烟雾灵敏度曲线
-    // float ppm = 11.5428f * pow(RS/R0, 0.6549f);
     float ppm = pow(10, ((log10(RS/R0) - 1.35) / -0.47));
-	// smoke_value = roundf(ppm * 100) / 100;
 	return roundf(ppm * 100) / 100;
 }
